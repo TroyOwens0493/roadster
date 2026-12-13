@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Roadster</title>
+<meta name="description" content="Launch, invert and kickflip the Roadster.">
+<style>/*css*/</style>
+<script src="./three.min.js"></script>
+</head>
+<body data-state="title">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.4M10 9h.4M14 9h.4M18 9h.4M6 12h.4M10 12h.4M14 12h.4M18 12h.4M8 15h8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zM5 9l2 1m5-5v2m5 2-5 5"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M2 19h9a7 7 0 1 0-7-7c0 4.5 5 7 10 7h8m-3-3 3 3-3 3"/></symbol>
+<symbol id="flip" viewBox="0 0 24 24"><path d="m2 17 5-4 5 4M7 13v8m4-17a8 8 0 1 1 0 16M3 10l4-5"/><path d="m10 11 5-3 3 5-5 3z"/></symbol>
+<symbol id="road" viewBox="0 0 24 24"><path d="M3 20 8 4m13 16L16 4M12 4v3m0 4v2m0 4v3"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="carIcon" viewBox="0 0 32 20"><path d="M1 14v-3l5-2 5-4h9l6 4 5 2v3h-3m-6 0H10m-6 0H1"/><circle cx="7" cy="14" r="3"/><circle cx="25" cy="14" r="3"/><path d="M6 9h20"/></symbol>
+</defs></svg>
+<div id="vignette"></div>
+<header>
+<svg class="tesla" viewBox="0 0 180 24" fill="currentColor" aria-label="Tesla"><path d="M0 2h31l-3 4H18v16h-5V6H3zM40 2h28l-3 4H43zm0 8h28l-3 4H43zm0 8h28l-3 4H43zM77 2h29l-3 4H82v4h20q4 0 4 4v4q0 4-4 4H77l3-4h21v-4H81q-4 0-4-4zM116 2h5v16h22l-3 4h-24zM151 2h29l-3 4h-23zm0 8h29v12h-5v-8h-19v8h-5z"/></svg>
+<aside>
+<button class="circle" id="audio" aria-label="Toggle sound" title="Sound (M)"><svg><use href="#sound"/></svg></button>
+<button class="circle" id="controls" aria-label="Controls" title="Controls (?)"><svg><use href="#keys"/></svg></button>
+<button class="circle" id="fullscreen" aria-label="Fullscreen" title="Fullscreen"><svg><use href="#full"/></svg></button>
+<button class="circle" id="pauseBtn" aria-label="Pause" title="Pause (Esc)"><svg><use href="#pause"/></svg></button>
+</aside>
+</header>
+<main id="title" class="screen show">
+<div class="mast">
+<h1><svg viewBox="0 0 856 72" aria-label="Roadster" fill="currentColor" role="img">
+<g transform="translate(16 1) skewX(-13)" fill-rule="evenodd">
+<path id="R" d="M0 0h76q12 0 12 12v19q0 13-14 13H63l26 26H67L38 40v-7h31q4 0 4-5V17q0-4-4-4H0zm0 32h15v38H0z"/>
+<path d="M122 0h60q16 0 16 16v38q0 16-16 16h-60q-16 0-16-16V16q0-16 16-16zm5 13q-6 0-6 6v32q0 6 6 6h50q6 0 6-6V19q0-6-6-6z"/>
+<path d="M210 70 253 0h20l42 70h-18l-8-14h-42l8-13h26l-18-30-35 57z"/>
+<path d="M329 0h66q22 0 22 20v30q0 20-22 20h-66V31h15v26h47q11 0 11-10V23q0-10-11-10h-62z"/>
+<path d="M451 0h71l-8 13h-59q-5 0-5 4v8q0 4 5 4h50q16 0 16 14v13q0 14-16 14h-73l8-13h61q5 0 5-4v-8q0-4-5-4h-50q-16 0-16-14V14q0-14 16-14z"/>
+<path d="M536 0h92l-8 13h-31v57h-15V13h-38zM643 0h85l-8 13h-77zm0 29h77l-7 12h-55v16h70l-8 13h-77z"/>
+<use href="#R" x="746"/></g></svg></h1>
+<div class="subtitle">Driving Simulator</div>
+</div>
+<div class="chooser">
+<nav aria-label="Select demo">
+<button data-mode="0" class="active"><svg><use href="#speed"/></svg>Launch</button>
+<button data-mode="1"><svg><use href="#loop"/></svg>Inversion</button>
+<button data-mode="2"><svg><use href="#flip"/></svg>Kickflip</button>
+<button data-mode="3"><svg><use href="#road"/></svg>Free Drive</button>
+</nav>
+<button id="start" class="primary">Start demo <svg><use href="#arrow"/></svg></button>
+</div>
+<footer>
+<div class="location"><svg><use href="#pin"/></svg> McGregor, TX</div>
+<button id="trimBtn" title="Change vehicle"><svg viewBox="0 0 32 20"><use href="#carIcon"/></svg><span id="trimName">Thrust</span><svg><use href="#up"/></svg></button>
+</footer>
+</main>
+<div id="hud">
+<div id="objective"><small id="runLabel"></small><strong id="goal"></strong><div id="hint"></div></div>
+<div id="readout"><b id="speedValue">0</b> <small id="units">MPH</small><div class="bar"><i id="power"></i></div><small id="powerText"></small></div>
+<div id="clock"><small id="metric">RUN TIME</small><b id="score">0.00</b><small id="energy"></small><small>BEST　<span id="best">—</span></small></div>
+<div id="prompt"></div><div id="touch"></div>
+</div>
+<div class="screen modal" id="help"><section><h2>Controls</h2>
+<table>
+<tr><td>W / ↑</td><td>Accelerate</td></tr>
+<tr><td>S / ↓</td><td>Brake, then reverse</td></tr>
+<tr><td>A D / ← →</td><td>Steer</td></tr>
+<tr><td>Shift</td><td>Thrust boost</td></tr>
+<tr><td>Space</td><td>Stunt or handbrake</td></tr>
+<tr><td>C / R</td><td>Camera / Restart</td></tr>
+<tr><td>1–4 / V</td><td>Demo / Trim in menu</td></tr>
+<tr><td>Esc / M</td><td>Pause / Sound</td></tr>
+</table><button class="primary" id="closeHelp">Back</button></section></div>
+<div class="screen modal" id="paused"><section><small id="pauseLabel">Roadster</small><h2>Paused</h2><button class="primary" id="resume">Resume</button><button id="again">Restart</button><button class="menu">Demo select</button><p class="leave">Q to return to Game Vibes</p></section></div>
+<div class="screen modal" id="over"><section><small id="over-best"></small><h2 id="over-title"></h2><p id="over-detail"></p><button id="retry" class="primary">Try again</button><button id="next">Next demo</button><button class="menu">Demo select</button></section></div>
+<div class="screen modal" id="garage"><section><small>Configuration</small><h2>Roadster</h2><div id="trims"></div><p id="specs"></p><button id="back" class="primary">Done</button></section></div>
+<script type="module">
+/*js*/
+</script>
+</body>
+</html>
